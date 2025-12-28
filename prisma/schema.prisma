@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BriefSubmission {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  // ===== Sección 1 =====
+  s1_problema         String
+  s1_paraQuien        String
+  s1_comoSeResuelveHoy String
+  s1_primeraVersion   String
+  s1_queDueleMas      String
+  s1_objetivoNegocio  String
+  s1_exito90Dias      String
+  s1_ciudadZona       String
+
+  // ===== Sección 2 =====
+  s2_tiposUsuarios            String
+  s2_accionesUsuarioPrincipal_top3 String
+  s2_accionesSegundoUsuario_top3   String
+  s2_moderacionAprobacionManual    String // SI/NO/N-A
+  s2_flujoViaje              String
+  s2_asignacionConductor     String
+  s2_pasajeroEligeConductor  String // SI/NO/N-A
+  s2_cancelacionPenalidad    String
+  s2_tiempoAceptarSolicitud  String
+
+  // ===== Sección 3 =====
+  s3_historias Json // array de historias (3-5)
+
+  // ===== Sección 4 =====
+  s4_quienesPrestanServicio      String
+  s4_registroProveedores         String
+  s4_atenderSolicitudPasoAPaso   String
+  s4_cancelacionONoCumple        String
+  s4_soporteUsuarioHorario       String
+  s4_formaCobro                  String
+  s4_comisionApp                 String
+  s4_riesgosCriticos             String
+  s4_registroConductor           String
+  s4_documentosConductor         String
+  s4_validacionConductorManualOAuto String
+  s4_soporteReclamos             String
+  s4_quienRespondeHorario        String
+  s4_seguridadMinima             String
+
+  // ===== Sección 5 =====
+  s5_funciones Json // array: [{idea, prioridad, notas}]
+
+  // ===== Sección 6 =====
+  s6_nombreApp_descripcion String
+  s6_logoColores_estilo    String
+  s6_referencias Json // 3 refs con "qué gusta"
+  s6_noGusta    Json // 3 cosas
+  s6_idiomas    Json // ejemplo: ["Español","Inglés"] o incluye "Otro"
+  s6_idioma_otro_detalle String?
+
+  // ===== Sección 7 =====
+  s7_restriccionPrincipal String
+  s7_integracionesNecesarias String
+  s7_publicacion String
+  s7_politicasTerminos_textosPorClienteOQuienRedacta String
+  s7_datosSensibles_privacidad String
+
+  // ===== Sección 8 =====
+  s8_aprobacion_nombreCargo String
+  s8_aprobacion_fecha       String
+  s8_aprobacion_firma       String?
+}
